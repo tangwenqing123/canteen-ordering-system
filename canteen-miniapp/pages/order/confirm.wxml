@@ -1,1 +1,34 @@
-<view class="container"><text>确认订单</text></view>
+<view class="confirm-page">
+  <view class="section">
+    <view class="section-title">{{cart.menuDate}} {{mealTypeName}}</view>
+
+    <view class="order-items">
+      <view class="order-item" wx:for="{{cart.items}}" wx:key="dishId">
+        <image class="item-img" src="{{item.image || '/assets/default-dish.png'}}" mode="aspectFill" />
+        <view class="item-info">
+          <text class="item-name">{{item.dishName}}</text>
+          <text class="item-spec" wx:if="{{item.specName}}">{{item.specName}}</text>
+        </view>
+        <text class="item-price">¥{{item.price}}</text>
+        <text class="item-qty">x{{item.quantity}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">取餐时间</view>
+    <view class="pickup-time-list">
+      <view class="pickup-time {{pickupTime === item ? 'active' : ''}}"
+            wx:for="{{pickupTimeList}}" wx:key="*this"
+            data-time="{{item}}" bindtap="onSelectPickup">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="total-wrap">
+      <text class="total-label">合计：</text>
+      <text class="total-price">¥{{cart.totalPrice}}</text>
+    </view>
+    <button class="submit-btn" bindtap="onSubmit" loading="{{submitting}}" disabled="{{submitting}}">提交订单</button>
+  </view>
+</view>

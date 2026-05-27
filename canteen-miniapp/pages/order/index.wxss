@@ -37,6 +37,12 @@
   flex: 1;
   padding: 20rpx;
 }
+.loading-wrap {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #999;
+}
+.loading-text { font-size: 28rpx; }
 .empty {
   text-align: center;
   padding: 100rpx 0;

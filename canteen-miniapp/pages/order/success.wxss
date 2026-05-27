@@ -1,0 +1,52 @@
+.success-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 160rpx;
+}
+.success-icon {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: #52C41A;
+  color: #fff;
+  font-size: 52rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24rpx;
+}
+.success-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+.order-no {
+  font-size: 26rpx;
+  color: #999;
+  margin-top: 12rpx;
+}
+.success-tip {
+  font-size: 26rpx;
+  color: #999;
+  margin-top: 24rpx;
+}
+.btn-group {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 80rpx;
+}
+.btn {
+  font-size: 28rpx;
+  border-radius: 32rpx;
+  padding: 14rpx 48rpx;
+}
+.btn-outline {
+  background: #fff;
+  color: #1890FF;
+  border: 1rpx solid #1890FF;
+}
+.btn-primary {
+  background: #1890FF;
+  color: #fff;
+}

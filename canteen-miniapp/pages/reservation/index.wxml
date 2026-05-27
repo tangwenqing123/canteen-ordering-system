@@ -1,1 +1,39 @@
-<view class="container"><text>预定记录</text></view>
+<view class="reservation-page">
+  <view class="status-tabs">
+    <view class="status-tab {{statusFilter === item.value ? 'active' : ''}}"
+          wx:for="{{tabs}}" wx:key="value"
+          data-value="{{item.value}}" bindtap="onStatusTap">{{item.label}}</view>
+  </view>
+
+  <scroll-view class="order-list" scroll-y>
+    <view wx:if="{{loading && orders.length === 0}}" class="loading-wrap">
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <view wx:elif="{{orders.length > 0}}">
+      <view class="order-card status-{{item.status}}"
+            wx:for="{{orders}}" wx:key="id"
+            data-id="{{item.id}}" bindtap="goToDetail">
+        <view class="order-header">
+          <text class="order-no">{{item.orderNo}}</text>
+          <text class="order-status status-{{item.status}}">{{item.statusName}}</text>
+        </view>
+        <view class="order-body">
+          <text class="order-date">{{item.menuDate}} {{item.mealTypeName}}</text>
+          <text class="order-amount">¥{{item.totalAmount}}</text>
+        </view>
+        <view class="order-items-preview">
+          <text>共{{item.items.length}}件：</text>
+          <text wx:for="{{item.items}}" wx:for-item="oi" wx:key="dishId">{{oi.dishName}} </text>
+        </view>
+        <view class="order-footer" wx:if="{{item.status === 1}}">
+          <text class="pickup-text">取餐：{{item.pickupTime || '--'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="empty">
+      <text>暂无预定记录</text>
+    </view>
+  </scroll-view>
+</view>

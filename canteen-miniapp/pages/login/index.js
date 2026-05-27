@@ -27,6 +27,8 @@ Page({
     request.post('/auth/sms/send', { phone }).then(() => {
       wx.showToast({ title: '验证码发送成功', icon: 'success' })
       this.startCountdown()
+    }).catch(() => {
+      // request.js already shows error toast
     })
   },
 
@@ -62,7 +64,7 @@ Page({
         request.post('/auth/login', {
           phone,
           code,
-          openid: wxRes.code || ''
+          wxCode: wxRes.code || ''
         }).then((data) => {
           auth.setToken(data.token)
           auth.setUserInfo(data.user)
@@ -70,6 +72,8 @@ Page({
           setTimeout(() => {
             wx.switchTab({ url: '/pages/home/index' })
           }, 500)
+        }).catch(() => {
+          // request.js already shows error toast
         }).finally(() => {
           this.setData({ loading: false })
         })
@@ -79,6 +83,8 @@ Page({
           auth.setToken(data.token)
           auth.setUserInfo(data.user)
           wx.switchTab({ url: '/pages/home/index' })
+        }).catch(() => {
+          // request.js already shows error toast
         }).finally(() => {
           this.setData({ loading: false })
         })

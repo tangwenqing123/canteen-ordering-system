@@ -14,16 +14,25 @@
   </view>
 
   <scroll-view class="dish-list" scroll-y>
-    <view class="empty" wx:if="{{dishes.length === 0}}">
+    <view wx:if="{{loading}}" class="loading-wrap">
+      <text class="loading-text">加载中...</text>
+    </view>
+    <block wx:elif="{{dishes.length > 0}}">
+      <dish-card wx:for="{{dishes}}" wx:key="id" dish="{{item}}" bind:add="onDishAdd" />
+    </block>
+    <view wx:else class="empty">
       <text>暂无菜品</text>
     </view>
   </scroll-view>
 
-  <view class="cart-bar" wx:if="{{cart.items.length > 0}}">
-    <view class="cart-info">
-      <text class="cart-count">{{cart.items.length}}件</text>
-      <text class="cart-price">¥{{cart.totalPrice}}</text>
-    </view>
-    <button class="checkout-btn" bindtap="goToConfirm">去结算</button>
-  </view>
+  <cart-bar wx:if="{{cart.items.length > 0}}"
+            count="{{cart.items.length}}"
+            totalPrice="{{cart.totalPrice}}"
+            bind:checkout="goToConfirm" />
+
+  <spec-popup visible="{{specVisible}}"
+              dishName="{{specDish.name}}"
+              specs="{{specDish.specs}}"
+              bind:confirm="onSpecConfirm"
+              bind:close="onSpecClose" />
 </view>

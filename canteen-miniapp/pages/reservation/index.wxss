@@ -1,0 +1,67 @@
+.reservation-page {
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+.status-tabs {
+  display: flex;
+  padding: 16rpx 20rpx;
+  background: #fff;
+  gap: 16rpx;
+}
+.status-tab {
+  padding: 8rpx 24rpx;
+  border-radius: 20rpx;
+  background: #f5f5f5;
+  font-size: 26rpx;
+  color: #666;
+}
+.status-tab.active {
+  background: #1890FF;
+  color: #fff;
+}
+.order-list {
+  padding: 20rpx;
+}
+.order-card {
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+}
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+.order-no { font-size: 24rpx; color: #999; }
+.order-status { font-size: 24rpx; color: #666; }
+.order-status.status-1 { color: #1890FF; }
+.order-status.status-2 { color: #52C41A; }
+.order-status.status-3 { color: #999; }
+
+.order-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+.order-date { font-size: 30rpx; font-weight: bold; color: #333; }
+.order-amount { font-size: 32rpx; font-weight: bold; color: #FF4D4F; }
+.order-items-preview {
+  font-size: 24rpx;
+  color: #999;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.order-footer {
+  margin-top: 12rpx;
+  padding-top: 12rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+.pickup-text { font-size: 24rpx; color: #1890FF; }
+
+.loading-wrap { text-align: center; padding: 100rpx 0; color: #999; }
+.loading-text { font-size: 28rpx; }
+.empty { text-align: center; padding: 100rpx 0; color: #999; }

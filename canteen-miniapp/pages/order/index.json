@@ -1,4 +1,9 @@
 {
   "navigationBarTitleText": "订餐",
-  "enablePullDownRefresh": true
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "dish-card": "/components/dish-card/index",
+    "spec-popup": "/components/spec-popup/index",
+    "cart-bar": "/components/cart-bar/index"
+  }
 }

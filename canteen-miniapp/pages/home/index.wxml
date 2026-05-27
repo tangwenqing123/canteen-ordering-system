@@ -7,6 +7,19 @@
     </view>
   </view>
 
+  <view class="today-card" wx:if="{{todayOrder}}">
+    <view class="today-header">
+      <text class="today-title">今天 {{todayOrder.mealTypeName}}</text>
+      <text class="today-status status-{{todayOrder.status}}">{{todayOrder.statusName}}</text>
+    </view>
+    <view class="today-items">
+      <text wx:for="{{todayOrder.items}}" wx:for-item="oi" wx:key="dishId">{{oi.dishName}} </text>
+    </view>
+    <view class="today-footer" wx:if="{{todayOrder.status === 1}}">
+      <text class="pickup-info">取餐时间：{{todayOrder.pickupTime || '--'}}</text>
+    </view>
+  </view>
+
   <view class="nav-grid">
     <view class="nav-item" bindtap="goToOrder">
       <view class="nav-icon">🍽️</view>
@@ -16,18 +29,26 @@
       <view class="nav-icon">📋</view>
       <text class="nav-text">预定记录</text>
     </view>
-    <view class="nav-item" bindtap="goToFeedback">
-      <view class="nav-icon">💬</view>
-      <text class="nav-text">意见反馈</text>
-    </view>
     <view class="nav-item" bindtap="goToMenu">
       <view class="nav-icon">📅</view>
       <text class="nav-text">更多菜谱</text>
     </view>
+    <view class="nav-item" bindtap="goToMine">
+      <view class="nav-icon">👤</view>
+      <text class="nav-text">我的
+        <text wx:if="{{unreadCount > 0}}" class="badge">{{unreadCount > 99 ? '99+' : unreadCount}}</text>
+      </text>
+    </view>
   </view>
 
-  <view class="survey-entry" wx:if="{{hasSurvey}}" bindtap="goToSurvey">
-    <text>📝 有新的调查问卷</text>
-    <view class="red-dot"></view>
+  <view class="quick-actions">
+    <view class="action-item" bindtap="goToFeedback">
+      <text class="action-text">💬 意见反馈</text>
+      <text class="action-arrow">></text>
+    </view>
+    <view class="survey-entry" wx:if="{{hasSurvey}}" bindtap="goToSurvey">
+      <text>📝 有新的调查问卷</text>
+      <view class="red-dot"></view>
+    </view>
   </view>
 </view>

@@ -66,3 +66,54 @@
   background: #FF4D4F;
   border-radius: 50%;
 }
+
+.today-card {
+  background: linear-gradient(135deg, #1890FF, #40a9ff);
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  color: #fff;
+}
+.today-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+.today-title { font-size: 32rpx; font-weight: bold; }
+.today-status { font-size: 24rpx; opacity: 0.9; }
+.today-items { font-size: 26rpx; opacity: 0.9; margin-bottom: 8rpx; }
+.today-footer { margin-top: 8rpx; }
+.pickup-info { font-size: 24rpx; opacity: 0.85; }
+
+.quick-actions {
+  background: #fff;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+.action-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28rpx 24rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+.action-text { font-size: 28rpx; color: #333; }
+.action-arrow { font-size: 28rpx; color: #ccc; }
+.survey-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 24rpx;
+  font-size: 28rpx;
+}
+.badge {
+  display: inline-block;
+  background: #FF4D4F;
+  color: #fff;
+  font-size: 20rpx;
+  padding: 2rpx 8rpx;
+  border-radius: 12rpx;
+  margin-left: 6rpx;
+  vertical-align: top;
+}

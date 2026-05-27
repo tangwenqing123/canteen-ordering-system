@@ -1,1 +1,49 @@
-<view class="container"><text>预定详情</text></view>
+<view class="detail-page">
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <block wx:elif="{{order}}">
+    <view class="status-header status-{{order.status}}">
+      <text class="status-text">{{order.statusName}}</text>
+      <text class="status-desc" wx:if="{{order.status === 1}}">请在取餐时间内前往食堂取餐</text>
+    </view>
+
+    <view class="section">
+      <view class="section-title">订单信息</view>
+      <view class="info-row">
+        <text class="info-label">订单编号</text>
+        <text class="info-value">{{order.orderNo}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">订餐日期</text>
+        <text class="info-value">{{order.menuDate}} {{order.mealTypeName}}</text>
+      </view>
+      <view class="info-row" wx:if="{{order.pickupTime}}">
+        <text class="info-label">取餐时间</text>
+        <text class="info-value pickup-time">{{order.pickupTime}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">下单时间</text>
+        <text class="info-value">{{order.createdAt}}</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">菜品明细</view>
+      <view class="order-item" wx:for="{{order.items}}" wx:key="dishId">
+        <text class="item-name">{{item.dishName}}</text>
+        <text class="item-spec" wx:if="{{item.specName}}">({{item.specName}})</text>
+        <text class="item-price">¥{{item.price}} × {{item.quantity}}</text>
+      </view>
+      <view class="total-row">
+        <text class="total-label">合计</text>
+        <text class="total-amount">¥{{order.totalAmount}}</text>
+      </view>
+    </view>
+
+    <view class="btn-wrap" wx:if="{{order.status === 1}}">
+      <button class="cancel-btn" bindtap="onCancel" loading="{{canceling}}" disabled="{{canceling}}">取消预定</button>
+    </view>
+  </block>
+</view>
