@@ -1,13 +1,20 @@
 <view class="spec-popup" wx:if="{{visible}}">
   <view class="spec-mask" bindtap="onClose"></view>
   <view class="spec-content">
-    <view class="spec-title">选择规格</view>
+    <view class="spec-header">
+      <text class="spec-title">{{dishName || '选择规格'}}</text>
+      <text class="spec-close" bindtap="onClose">×</text>
+    </view>
     <view class="spec-list">
       <view class="spec-item {{selectedSpec.id === item.id ? 'active' : ''}}"
             wx:for="{{specs}}" wx:key="id"
-            data-index="{{index}}" bindtap="onSelectSpec">
-        <text>{{item.name}}</text>
-        <text class="spec-price">¥{{item.price}}</text>
+            wx:for-item="item" data-spec="{{item}}" bindtap="onSelectSpec">
+        <view class="spec-left">
+          <text class="spec-name">{{item.name}}</text>
+          <text class="spec-price">¥{{item.price}}</text>
+        </view>
+        <text class="spec-stock" wx:if="{{item.stock <= 10}}">仅剩{{item.stock}}份</text>
+        <view class="spec-check" wx:if="{{selectedSpec.id === item.id}}">✓</view>
       </view>
     </view>
     <button class="spec-confirm" bindtap="onConfirm">确认</button>

@@ -1,7 +1,10 @@
 <view class="cart-bar" wx:if="{{count > 0}}">
   <view class="cart-info">
-    <text class="cart-count">{{count}}件</text>
+    <view class="cart-icon-wrap">
+      <text class="cart-icon">🛒</text>
+      <text class="cart-badge">{{count}}</text>
+    </view>
     <text class="cart-price">¥{{totalPrice}}</text>
   </view>
-  <button class="checkout-btn" bindtap="onCheckout">去结算</button>
+  <button class="checkout-btn" bindtap="onCheckout">去确认</button>
 </view>

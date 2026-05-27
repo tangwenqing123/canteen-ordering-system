@@ -1,9 +1,27 @@
-.spec-popup { position: fixed; inset: 0; z-index: 100; }
-.spec-mask { position: absolute; inset: 0; background: rgba(0,0,0,0.5); }
-.spec-content { position: absolute; bottom: 0; left: 0; right: 0; background: #fff; border-radius: 16rpx 16rpx 0 0; padding: 32rpx; }
-.spec-title { font-size: 32rpx; font-weight: bold; text-align: center; margin-bottom: 24rpx; }
-.spec-list { display: flex; flex-wrap: wrap; gap: 16rpx; margin-bottom: 32rpx; }
-.spec-item { padding: 16rpx 32rpx; border: 1rpx solid #E8E8E8; border-radius: 8rpx; }
-.spec-item.active { border-color: #1890FF; color: #1890FF; }
-.spec-price { font-size: 24rpx; color: #FF4D4F; margin-left: 12rpx; }
-.spec-confirm { background: #1890FF; color: #fff; border-radius: 8rpx; }
+.spec-popup { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1000; }
+.spec-mask { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); }
+.spec-content {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: #fff; border-radius: 24rpx 24rpx 0 0;
+  padding: 0 32rpx 32rpx;
+  padding-bottom: calc(32rpx + env(safe-area-inset-bottom));
+}
+.spec-header { display: flex; justify-content: space-between; align-items: center; padding: 32rpx 0; border-bottom: 1rpx solid #f0f0f0; }
+.spec-title { font-size: 32rpx; font-weight: 600; }
+.spec-close { font-size: 44rpx; color: #999; line-height: 1; }
+.spec-list { padding: 24rpx 0; max-height: 500rpx; overflow-y: auto; }
+.spec-item {
+  display: flex; align-items: center; padding: 24rpx;
+  border: 2rpx solid #e8e8e8; border-radius: 12rpx; margin-bottom: 16rpx;
+}
+.spec-item.active { border-color: #1890FF; background: #e6f7ff; }
+.spec-left { flex: 1; }
+.spec-name { font-size: 28rpx; display: block; }
+.spec-price { font-size: 26rpx; color: #f5222d; }
+.spec-stock { font-size: 22rpx; color: #faad14; margin-right: 16rpx; }
+.spec-check { color: #1890FF; font-size: 32rpx; font-weight: bold; }
+.spec-confirm {
+  width: 100%; height: 88rpx; line-height: 88rpx; text-align: center;
+  background: #1890FF; color: #fff; border-radius: 44rpx; font-size: 32rpx;
+  border: none;
+}

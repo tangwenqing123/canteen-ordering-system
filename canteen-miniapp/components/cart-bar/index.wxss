@@ -1,10 +1,22 @@
 .cart-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 99;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 16rpx 24rpx; background: #fff; border-top: 1rpx solid #E8E8E8;
+  height: 100rpx; padding: 0 32rpx; background: #fff;
+  box-shadow: 0 -2rpx 12rpx rgba(0,0,0,0.06);
+  padding-bottom: env(safe-area-inset-bottom);
 }
-.cart-info { display: flex; align-items: baseline; gap: 16rpx; }
-.cart-count { font-size: 28rpx; }
-.cart-price { font-size: 32rpx; font-weight: bold; color: #FF4D4F; }
+.cart-info { display: flex; align-items: center; gap: 20rpx; }
+.cart-icon-wrap { position: relative; }
+.cart-icon { font-size: 48rpx; }
+.cart-badge {
+  position: absolute; top: -8rpx; right: -12rpx;
+  min-width: 32rpx; height: 32rpx; line-height: 32rpx;
+  text-align: center; background: #f5222d; color: #fff;
+  border-radius: 16rpx; font-size: 20rpx; padding: 0 6rpx;
+}
+.cart-price { font-size: 36rpx; font-weight: bold; color: #f5222d; }
 .checkout-btn {
-  background: #1890FF; color: #fff; font-size: 26rpx; border-radius: 32rpx; padding: 12rpx 32rpx;
+  width: 180rpx; height: 72rpx; line-height: 72rpx;
+  text-align: center; background: #1890FF; color: #fff;
+  border-radius: 36rpx; font-size: 28rpx; border: none;
 }
