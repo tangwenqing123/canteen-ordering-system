@@ -1,0 +1,13 @@
+.dish-card {
+  display: flex; align-items: center; padding: 20rpx;
+  background: #fff; border-radius: 12rpx; margin-bottom: 16rpx;
+}
+.dish-img { width: 120rpx; height: 120rpx; border-radius: 8rpx; }
+.dish-info { flex: 1; margin-left: 16rpx; }
+.dish-name { font-size: 28rpx; font-weight: bold; display: block; }
+.dish-desc { font-size: 22rpx; color: #999; display: block; margin-top: 4rpx; }
+.dish-price { font-size: 28rpx; color: #FF4D4F; font-weight: bold; }
+.add-btn {
+  width: 48rpx; height: 48rpx; line-height: 48rpx; text-align: center;
+  background: #1890FF; color: #fff; border-radius: 50%; font-size: 32rpx;
+}

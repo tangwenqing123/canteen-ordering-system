@@ -1,0 +1,9 @@
+<view class="dish-card" bindtap="onTap">
+  <image class="dish-img" src="{{dish.image}}" mode="aspectFill" />
+  <view class="dish-info">
+    <text class="dish-name">{{dish.name}}</text>
+    <text class="dish-desc">{{dish.description}}</text>
+    <text class="dish-price">¥{{dish.price}}</text>
+  </view>
+  <view class="add-btn">+</view>
+</view>

@@ -1,0 +1,15 @@
+<view class="spec-popup" wx:if="{{visible}}">
+  <view class="spec-mask" bindtap="onClose"></view>
+  <view class="spec-content">
+    <view class="spec-title">选择规格</view>
+    <view class="spec-list">
+      <view class="spec-item {{selectedSpec.id === item.id ? 'active' : ''}}"
+            wx:for="{{specs}}" wx:key="id"
+            data-index="{{index}}" bindtap="onSelectSpec">
+        <text>{{item.name}}</text>
+        <text class="spec-price">¥{{item.price}}</text>
+      </view>
+    </view>
+    <button class="spec-confirm" bindtap="onConfirm">确认</button>
+  </view>
+</view>

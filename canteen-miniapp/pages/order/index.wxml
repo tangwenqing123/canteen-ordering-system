@@ -1,0 +1,29 @@
+<view class="order-page">
+  <scroll-view class="date-bar" scroll-x>
+    <view class="date-item {{item.date === activeDate ? 'active' : ''}}"
+          wx:for="{{weekDates}}" wx:key="date"
+          data-date="{{item.date}}" bindtap="selectDate">
+      <text class="day-of-week">{{item.dayOfWeek}}</text>
+      <text class="date-text">{{item.date.substring(5)}}</text>
+    </view>
+  </scroll-view>
+
+  <view class="meal-tabs">
+    <view class="meal-tab {{mealType == 1 ? 'active' : ''}}" data-type="1" bindtap="selectMeal">早餐</view>
+    <view class="meal-tab {{mealType == 2 ? 'active' : ''}}" data-type="2" bindtap="selectMeal">午餐</view>
+  </view>
+
+  <scroll-view class="dish-list" scroll-y>
+    <view class="empty" wx:if="{{dishes.length === 0}}">
+      <text>暂无菜品</text>
+    </view>
+  </scroll-view>
+
+  <view class="cart-bar" wx:if="{{cart.items.length > 0}}">
+    <view class="cart-info">
+      <text class="cart-count">{{cart.items.length}}件</text>
+      <text class="cart-price">¥{{cart.totalPrice}}</text>
+    </view>
+    <button class="checkout-btn" bindtap="goToConfirm">去结算</button>
+  </view>
+</view>

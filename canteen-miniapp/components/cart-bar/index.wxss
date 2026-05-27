@@ -1,0 +1,10 @@
+.cart-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16rpx 24rpx; background: #fff; border-top: 1rpx solid #E8E8E8;
+}
+.cart-info { display: flex; align-items: baseline; gap: 16rpx; }
+.cart-count { font-size: 28rpx; }
+.cart-price { font-size: 32rpx; font-weight: bold; color: #FF4D4F; }
+.checkout-btn {
+  background: #1890FF; color: #fff; font-size: 26rpx; border-radius: 32rpx; padding: 12rpx 32rpx;
+}

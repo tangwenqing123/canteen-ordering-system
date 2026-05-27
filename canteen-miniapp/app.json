@@ -1,0 +1,60 @@
+{
+  "pages": [
+    "pages/login/index",
+    "pages/home/index",
+    "pages/order/index",
+    "pages/order/confirm",
+    "pages/order/success",
+    "pages/reservation/index",
+    "pages/reservation/detail",
+    "pages/menu/index",
+    "pages/menu/detail",
+    "pages/survey/index",
+    "pages/survey/fill",
+    "pages/survey/success",
+    "pages/feedback/index",
+    "pages/mine/index",
+    "pages/mine/notification",
+    "pages/mine/consumption"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "食堂订餐",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#1890FF",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "assets/icons/home.png",
+        "selectedIconPath": "assets/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/order/index",
+        "text": "订餐",
+        "iconPath": "assets/icons/order.png",
+        "selectedIconPath": "assets/icons/order-active.png"
+      },
+      {
+        "pagePath": "pages/reservation/index",
+        "text": "预定",
+        "iconPath": "assets/icons/reserve.png",
+        "selectedIconPath": "assets/icons/reserve-active.png"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的",
+        "iconPath": "assets/icons/mine.png",
+        "selectedIconPath": "assets/icons/mine-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

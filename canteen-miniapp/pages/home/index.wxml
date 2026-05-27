@@ -1,0 +1,33 @@
+<view class="home-container">
+  <view class="user-bar" wx:if="{{userInfo.name}}">
+    <image class="avatar" src="{{userInfo.avatar || '/assets/icons/mine.png'}}" mode="aspectFill" />
+    <view class="user-info">
+      <text class="user-name">{{userInfo.name}}</text>
+      <text class="user-dept">{{userInfo.department}}</text>
+    </view>
+  </view>
+
+  <view class="nav-grid">
+    <view class="nav-item" bindtap="goToOrder">
+      <view class="nav-icon">🍽️</view>
+      <text class="nav-text">订餐</text>
+    </view>
+    <view class="nav-item" bindtap="goToReservation">
+      <view class="nav-icon">📋</view>
+      <text class="nav-text">预定记录</text>
+    </view>
+    <view class="nav-item" bindtap="goToFeedback">
+      <view class="nav-icon">💬</view>
+      <text class="nav-text">意见反馈</text>
+    </view>
+    <view class="nav-item" bindtap="goToMenu">
+      <view class="nav-icon">📅</view>
+      <text class="nav-text">更多菜谱</text>
+    </view>
+  </view>
+
+  <view class="survey-entry" wx:if="{{hasSurvey}}" bindtap="goToSurvey">
+    <text>📝 有新的调查问卷</text>
+    <view class="red-dot"></view>
+  </view>
+</view>

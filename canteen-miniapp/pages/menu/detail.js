@@ -1,0 +1,1 @@
+Page({ data: { menu: null }, onLoad(options) { } })
