@@ -1,1 +1,29 @@
-<view class="container"><text>意见反馈</text></view>
+<view class="feedback-page">
+  <view class="section">
+    <view class="section-title">反馈类型</view>
+    <picker mode="selector" range="{{feedbackTypes}}" value="{{typeIndex}}" bindchange="onTypeChange">
+      <view class="picker-row">{{feedbackType}} <text class="picker-arrow">▼</text></view>
+    </picker>
+  </view>
+  <view class="section">
+    <view class="section-title">反馈内容</view>
+    <textarea class="content-textarea" placeholder="请描述您的意见或建议..." value="{{content}}" bindinput="onContentInput" maxlength="500" />
+    <text class="word-count">{{content.length}}/500</text>
+  </view>
+  <view class="section">
+    <view class="section-title">图片（选填，最多3张）</view>
+    <view class="image-grid">
+      <image class="image-item" wx:for="{{images}}" wx:key="*this" src="{{item}}" mode="aspectFill" data-index="{{index}}" bindtap="onDeleteImage" />
+      <view class="add-image" wx:if="{{images.length < 3}}" bindtap="onChooseImage">
+        <text class="add-icon">+</text>
+      </view>
+    </view>
+  </view>
+  <view class="section">
+    <view class="switch-row">
+      <text>匿名提交</text>
+      <switch checked="{{isAnonymous}}" bindchange="onToggleAnonymous" color="#1890FF" />
+    </view>
+  </view>
+  <button class="submit-btn" bindtap="onSubmit" loading="{{submitting}}" disabled="{{submitting}}">提交反馈</button>
+</view>

@@ -1,1 +1,15 @@
-<view class="container"><text>消费记录</text></view>
+<view class="consumption-page">
+  <view wx:if="{{records.length > 0}}">
+    <view class="record-card" wx:for="{{records}}" wx:key="*this">
+      <view class="rec-left">
+        <text class="rec-date">{{item.date}}</text>
+        <text class="rec-time">{{item.time}}</text>
+      </view>
+      <view class="rec-right">
+        <text class="rec-amount">-¥{{item.amount}}</text>
+        <text class="rec-balance">余额 ¥{{item.balance}}</text>
+      </view>
+    </view>
+  </view>
+  <view wx:else class="empty">暂无消费记录</view>
+</view>

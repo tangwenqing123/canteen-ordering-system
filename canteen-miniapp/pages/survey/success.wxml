@@ -1,1 +1,5 @@
-<view class="container" style="text-align:center;padding-top:200rpx"><text>问卷提交成功！</text></view>
+<view class="success-wrap">
+  <view class="success-icon">✓</view>
+  <text class="success-title">提交成功</text>
+  <text class="success-tip">感谢您的参与，即将返回首页...</text>
+</view>

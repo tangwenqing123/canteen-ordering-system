@@ -1,1 +1,16 @@
-<view class="container"><text>问卷列表</text></view>
+<view class="survey-list">
+  <view wx:if="{{loading}}" class="loading-wrap"><text>加载中...</text></view>
+  <block wx:elif="{{surveys.length > 0}}">
+    <view class="survey-card" wx:for="{{surveys}}" wx:key="id" data-id="{{item.id}}" bindtap="goToFill">
+      <view class="card-header">
+        <text class="card-title">{{item.title}}</text>
+        <text class="card-badge {{item.submitted ? 'done' : 'todo'}}">{{item.submitted ? '已提交' : '待填写'}}</text>
+      </view>
+      <text class="card-desc" wx:if="{{item.description}}">{{item.description}}</text>
+      <view class="card-footer">
+        <text wx:if="{{item.endTime}}">截止：{{item.endTime}}</text>
+      </view>
+    </view>
+  </block>
+  <view wx:else class="empty">暂无问卷</view>
+</view>

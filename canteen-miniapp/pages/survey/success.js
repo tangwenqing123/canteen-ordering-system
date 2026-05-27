@@ -1,3 +1,7 @@
 Page({
-  onLoad() { setTimeout(() => wx.navigateBack(), 2000) }
+  onLoad() {
+    setTimeout(() => {
+      wx.switchTab({ url: '/pages/home/index' })
+    }, 2000)
+  }
 })

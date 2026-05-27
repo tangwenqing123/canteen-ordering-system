@@ -1,1 +1,38 @@
-<view class="container"><text>填写问卷</text></view>
+<view class="fill-page">
+  <view wx:if="{{loading}}" class="loading-wrap"><text>加载中...</text></view>
+  <block wx:elif="{{survey}}">
+    <view class="survey-header">
+      <text class="fill-title">{{survey.title}}</text>
+      <text class="fill-desc" wx:if="{{survey.description}}">{{survey.description}}</text>
+    </view>
+
+    <view class="question" wx:for="{{survey.questions}}" wx:key="id">
+      <view class="q-title">
+        <text>{{item.title}}</text>
+        <text class="q-required" wx:if="{{item.isRequired}}">*</text>
+      </view>
+
+      <!-- Single choice -->
+      <radio-group wx:if="{{item.questionType === 1}}" bindchange="onRadioChange" data-qid="{{item.id}}">
+        <view class="option" wx:for="{{item.options}}" wx:key="*this" wx:for-item="opt">
+          <radio value="{{opt}}" checked="{{answers.qid === opt}}" />
+          <text>{{opt}}</text>
+        </view>
+      </radio-group>
+
+      <!-- Multi choice -->
+      <checkbox-group wx:if="{{item.questionType === 2}}" bindchange="onCheckboxChange" data-qid="{{item.id}}">
+        <view class="option" wx:for="{{item.options}}" wx:key="*this" wx:for-item="opt">
+          <checkbox value="{{opt}}" />
+          <text>{{opt}}</text>
+        </view>
+      </checkbox-group>
+
+      <!-- Text fill -->
+      <textarea wx:if="{{item.questionType === 3}}" class="q-textarea"
+                placeholder="请输入您的回答" data-qid="{{item.id}}" bindinput="onTextInput" />
+    </view>
+
+    <button class="submit-btn" bindtap="onSubmit" loading="{{submitting}}" disabled="{{submitting}}">提交问卷</button>
+  </block>
+</view>

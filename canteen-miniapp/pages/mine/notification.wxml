@@ -1,1 +1,22 @@
-<view class="container"><text>消息通知</text></view>
+<view class="notification-page">
+  <view class="type-tabs">
+    <view class="type-tab {{typeFilter === item.value ? 'active' : ''}}"
+          wx:for="{{types}}" wx:key="value"
+          data-value="{{item.value}}" bindtap="onTypeTap">{{item.label}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-wrap"><text>加载中...</text></view>
+  <block wx:elif="{{notifications.length > 0}}">
+    <view class="notif-card {{item.isRead ? '' : 'unread'}}"
+          wx:for="{{notifications}}" wx:key="id"
+          data-id="{{item.id}}" bindtap="onRead">
+      <view class="notif-header">
+        <text class="notif-title">{{item.title}}</text>
+        <view class="unread-dot" wx:if="{{!item.isRead}}"></view>
+      </view>
+      <text class="notif-content">{{item.content}}</text>
+      <text class="notif-time">{{item.publishedAt}}</text>
+    </view>
+  </block>
+  <view wx:else class="empty">暂无通知</view>
+</view>

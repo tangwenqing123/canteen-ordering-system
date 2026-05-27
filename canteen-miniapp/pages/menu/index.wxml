@@ -1,1 +1,28 @@
-<view class="container"><text>菜谱浏览</text></view>
+<view class="menu-page">
+  <view class="week-nav">
+    <text class="nav-arrow" bindtap="prevWeek">◀</text>
+    <text class="week-label">{{weekStart}} 起一周</text>
+    <text class="nav-arrow" bindtap="nextWeek">▶</text>
+  </view>
+
+  <block wx:for="{{menusByDate}}" wx:key="menuDate">
+    <view class="menu-card">
+      <view class="menu-header">
+        <text class="menu-date">{{item.menuDate}}</text>
+        <text class="menu-meal">{{item.mealTypeName}}</text>
+      </view>
+      <view class="menu-items">
+        <view class="menu-item" wx:for="{{item.items}}" wx:key="dishId" wx:for-item="mi">
+          <image class="mi-img" src="{{mi.image || '/assets/default-dish.png'}}" mode="aspectFill" />
+          <view class="mi-info">
+            <text class="mi-name">{{mi.dishName}}</text>
+            <text class="mi-cat">{{mi.categoryName}}</text>
+          </view>
+          <text class="mi-price">¥{{mi.price}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view wx:if="{{menusByDate.length === 0}}" class="empty">暂无菜谱</view>
+</view>
