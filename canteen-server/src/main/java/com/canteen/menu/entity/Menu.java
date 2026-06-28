@@ -14,9 +14,10 @@ public class Menu {
     private LocalDate menuDate;
     private Integer mealType;
     private Integer status;
+    @TableField(exist = false)
     private LocalDateTime publishedAt;
-    @TableField(fill = FieldFill.INSERT)
+    @TableField(value = "create_time", fill = FieldFill.INSERT)
     private LocalDateTime createdAt;
-    @TableField(fill = FieldFill.INSERT_UPDATE)
+    @TableField(value = "update_time", fill = FieldFill.INSERT_UPDATE)
     private LocalDateTime updatedAt;
 }

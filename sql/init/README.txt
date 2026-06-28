@@ -1,0 +1,2 @@
+-- Placeholder: Flyway handles schema migration automatically on server startup.
+-- Put any custom initialization SQL scripts here if needed.

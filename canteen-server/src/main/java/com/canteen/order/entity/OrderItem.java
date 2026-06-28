@@ -18,6 +18,6 @@ public class OrderItem {
     private String specName;
     private BigDecimal price;
     private Integer quantity;
-    @TableField(fill = FieldFill.INSERT)
+    @TableField(value = "create_time", fill = FieldFill.INSERT)
     private LocalDateTime createdAt;
 }

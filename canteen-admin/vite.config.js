@@ -11,6 +11,7 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    allowedHosts: ['overcook-spore-audibly.ngrok-free.dev'],
     proxy: {
       '/api': {
         target: 'http://localhost:8080',

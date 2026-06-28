@@ -20,6 +20,9 @@ request.interceptors.request.use(
 
 request.interceptors.response.use(
   (response) => {
+    if (response.config.responseType === 'blob') {
+      return response.data
+    }
     const res = response.data
     if (res.code !== 200) {
       ElMessage.error(res.message || '请求失败')
@@ -30,8 +33,14 @@ request.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401) {
       const userStore = useUserStore()
-      userStore.logout()
-      window.location.hash = '#/login'
+      userStore.refreshAccessToken().then(() => {
+        const config = error.config
+        config.headers.Authorization = `Bearer ${userStore.token}`
+        return request(config)
+      }).catch(() => {
+        userStore.logout()
+        window.location.hash = '#/login'
+      })
     }
     ElMessage.error(error.message || '网络错误')
     return Promise.reject(error)

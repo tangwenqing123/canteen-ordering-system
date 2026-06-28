@@ -14,6 +14,10 @@ public class DishSpec {
     private String name;
     private BigDecimal price;
     private Integer stock;
+    @TableLogic
+    private Integer deleted;
+    @TableField("create_time")
     private LocalDateTime createdAt;
+    @TableField("update_time")
     private LocalDateTime updatedAt;
 }

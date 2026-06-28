@@ -1,7 +1,8 @@
 package com.canteen.survey.controller;
 
+import com.canteen.common.annotation.RequireAuth;
+import com.canteen.common.resolver.AuthUser;
 import com.canteen.common.response.Result;
-import com.canteen.common.util.JwtUtil;
 import com.canteen.survey.dto.SurveySubmitRequest;
 import com.canteen.survey.dto.SurveyVO;
 import com.canteen.survey.service.SurveyService;
@@ -18,12 +19,10 @@ import java.util.Map;
 public class SurveyController {
 
     private final SurveyService surveyService;
-    private final JwtUtil jwtUtil;
 
     @GetMapping
-    public Result<Map<String, List<SurveyVO>>> list(@RequestHeader("Authorization") String token) {
-        Long userId = jwtUtil.getUserIdFromToken(token.replace("Bearer ", ""));
-        return Result.success(Map.of("list", surveyService.listSurveys(userId)));
+    public Result<Map<String, List<SurveyVO>>> list(@RequireAuth AuthUser authUser) {
+        return Result.success(Map.of("list", surveyService.listSurveys(authUser.getId())));
     }
 
     @GetMapping("/{id}")
@@ -32,11 +31,10 @@ public class SurveyController {
     }
 
     @PostMapping("/{id}/submit")
-    public Result<Void> submit(@RequestHeader("Authorization") String token,
+    public Result<Void> submit(@RequireAuth AuthUser authUser,
                                @PathVariable Long id,
                                @Valid @RequestBody SurveySubmitRequest request) {
-        Long userId = jwtUtil.getUserIdFromToken(token.replace("Bearer ", ""));
-        surveyService.submitSurvey(userId, id, request);
+        surveyService.submitSurvey(authUser.getId(), id, request);
         return Result.success();
     }
 }

@@ -13,5 +13,6 @@ public class SurveyAnswer {
     private Long questionId;
     private Long userId;
     private String answer;
+    @TableField("create_time")
     private LocalDateTime createdAt;
 }

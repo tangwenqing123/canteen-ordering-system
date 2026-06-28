@@ -1,0 +1,3 @@
+com\canteen\order\service\impl\OrderServiceTest.class
+com\canteen\auth\service\impl\AuthServiceTest.class
+com\canteen\order\controller\OrderControllerTest.class

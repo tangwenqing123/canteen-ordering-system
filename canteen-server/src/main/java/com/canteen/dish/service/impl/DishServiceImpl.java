@@ -14,6 +14,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
+import org.springframework.cache.annotation.Cacheable;
+
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -34,6 +36,7 @@ public class DishServiceImpl implements DishService {
     }
 
     @Override
+    @Cacheable(value = "dish:list", key = "#categoryId != null ? #categoryId : 'all'")
     public List<DishVO> listByCategory(Long categoryId) {
         LambdaQueryWrapper<Dish> wrapper = new LambdaQueryWrapper<Dish>()
                 .eq(Dish::getStatus, 1);
@@ -45,6 +48,7 @@ public class DishServiceImpl implements DishService {
     }
 
     @Override
+    @Cacheable(value = "dish:category")
     public List<CategoryVO> listCategories() {
         List<DishCategory> categories = categoryMapper.selectList(
                 new LambdaQueryWrapper<DishCategory>()

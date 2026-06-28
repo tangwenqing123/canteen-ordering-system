@@ -8,7 +8,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Data
-@TableName("`order`")
+@TableName("canteen_order")
 public class Order {
     @TableId(type = IdType.AUTO)
     private Long id;
@@ -20,9 +20,11 @@ public class Order {
     private BigDecimal totalAmount;
     private Integer status;
     private String cancelReason;
+    @TableField("cancel_time")
+    private LocalDateTime cancelTime;
     private String pickupTime;
-    @TableField(fill = FieldFill.INSERT)
+    @TableField(value = "create_time", fill = FieldFill.INSERT)
     private LocalDateTime createdAt;
-    @TableField(fill = FieldFill.INSERT_UPDATE)
+    @TableField(value = "update_time", fill = FieldFill.INSERT_UPDATE)
     private LocalDateTime updatedAt;
 }

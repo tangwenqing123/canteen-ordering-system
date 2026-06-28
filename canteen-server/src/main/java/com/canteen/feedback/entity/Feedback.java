@@ -15,9 +15,13 @@ public class Feedback {
     private String images;
     private Integer isAnonymous;
     private String replyContent;
+    @TableField(exist = false)
     private Long replyBy;
+    @TableField("reply_time")
     private LocalDateTime replyAt;
     private Integer status;
+    @TableField("create_time")
     private LocalDateTime createdAt;
+    @TableField("update_time")
     private LocalDateTime updatedAt;
 }

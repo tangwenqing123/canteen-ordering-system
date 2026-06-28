@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 public class NotificationVO {
     private Long id;
     private String title;
-    private Integer type;
+    private String type;
     private String content;
     private String image;
     private Integer status;

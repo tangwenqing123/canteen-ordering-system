@@ -12,5 +12,5 @@ public class LoginRequest {
     @NotBlank(message = "验证码不能为空")
     private String code;
 
-    private String openid;
+    private String wxCode;
 }

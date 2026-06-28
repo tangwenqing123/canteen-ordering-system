@@ -16,6 +16,10 @@ public class Dish {
     private String image;
     private String description;
     private Integer status;
+    @TableLogic
+    private Integer deleted;
+    @TableField("create_time")
     private LocalDateTime createdAt;
+    @TableField("update_time")
     private LocalDateTime updatedAt;
 }

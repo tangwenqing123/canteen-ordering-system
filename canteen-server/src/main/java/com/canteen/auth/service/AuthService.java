@@ -4,7 +4,7 @@ import com.canteen.auth.dto.*;
 
 public interface AuthService {
 
-    void sendSmsCode(SmsCodeRequest request);
+    int sendSmsCode(SmsCodeRequest request);
 
     LoginResponse login(LoginRequest request);
 

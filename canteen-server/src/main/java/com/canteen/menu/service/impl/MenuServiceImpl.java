@@ -18,6 +18,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
+import org.springframework.cache.annotation.Cacheable;
+
 import java.time.LocalDate;
 import java.util.Collections;
 import java.util.List;
@@ -38,6 +40,7 @@ public class MenuServiceImpl implements MenuService {
             1, "早餐", 2, "午餐");
 
     @Override
+    @Cacheable(value = "menu", key = "#menuDate + ':' + #mealType")
     public MenuVO getMenu(String menuDate, Integer mealType) {
         LocalDate date = LocalDate.parse(menuDate);
         Menu menu = menuMapper.selectOne(new LambdaQueryWrapper<Menu>()
@@ -49,6 +52,7 @@ public class MenuServiceImpl implements MenuService {
     }
 
     @Override
+    @Cacheable(value = "menu:weekly", key = "#weekStart")
     public List<MenuVO> getWeeklyMenu(String weekStart) {
         LocalDate start = LocalDate.parse(weekStart);
         LocalDate end = start.plusDays(6);

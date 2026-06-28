@@ -6,7 +6,7 @@ import com.canteen.auth.entity.User;
 import com.canteen.common.exception.BusinessException;
 import com.canteen.user.dto.UserRequest;
 import com.canteen.user.dto.UserResponse;
-import com.canteen.user.mapper.UserMapper;
+import com.canteen.auth.mapper.UserMapper;
 import com.canteen.user.service.UserService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

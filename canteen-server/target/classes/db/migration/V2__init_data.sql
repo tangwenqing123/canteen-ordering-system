@@ -1,6 +1,6 @@
 -- 管理员初始数据 (admin/admin123)
 INSERT INTO admin (username, password, real_name, role, status) VALUES
-('admin', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', '系统管理员', 'ADMIN', 1);
+('admin', '$2a$10$KTfJic3fgFzw5a06jSNmguQHQwh3m7LUphPzTmfauZruIbyRlB2iK', '系统管理员', 'ADMIN', 1);
 
 -- 菜品分类初始数据
 INSERT INTO dish_category (name, icon, sort_order) VALUES

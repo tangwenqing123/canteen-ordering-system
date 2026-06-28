@@ -96,6 +96,18 @@ const routes = [
         name: 'ConsumptionList',
         component: () => import('@/views/consumption/list.vue'),
         meta: { title: '消费记录' }
+      },
+      {
+        path: 'report/index',
+        name: 'ReportIndex',
+        component: () => import('@/views/report/index.vue'),
+        meta: { title: '数据报表' }
+      },
+      {
+        path: 'settings/index',
+        name: 'SettingsIndex',
+        component: () => import('@/views/settings/index.vue'),
+        meta: { title: '系统设置' }
       }
     ]
   }
@@ -108,11 +120,18 @@ const router = createRouter({
 
 router.beforeEach((to, from, next) => {
   const userStore = useUserStore()
-  if (to.path !== '/login' && !userStore.token) {
-    next('/login')
-  } else {
-    next()
+  if (to.path === '/login' && userStore.token && userStore.adminInfo) {
+    next('/dashboard')
+    return
   }
+  if (to.path !== '/login') {
+    if (!userStore.token || !userStore.adminInfo) {
+      userStore.logout()
+      next('/login')
+      return
+    }
+  }
+  next()
 })
 
 export default router

@@ -11,5 +11,6 @@ public class NotificationRead {
     private Long id;
     private Long notificationId;
     private Long userId;
+    @TableField("read_time")
     private LocalDateTime readAt;
 }

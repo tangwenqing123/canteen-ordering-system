@@ -1,11 +1,17 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useUserStore } from '@/stores/user'
 import { ElMessage } from 'element-plus'
 
 const router = useRouter()
 const userStore = useUserStore()
+
+onMounted(() => {
+  if (userStore.token && userStore.adminInfo) {
+    router.replace('/dashboard')
+  }
+})
 
 const form = ref({
   username: 'admin',

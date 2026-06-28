@@ -15,5 +15,6 @@ public class SurveyQuestion {
     private String options;
     private Integer isRequired;
     private Integer sortOrder;
+    @TableField("create_time")
     private LocalDateTime createdAt;
 }

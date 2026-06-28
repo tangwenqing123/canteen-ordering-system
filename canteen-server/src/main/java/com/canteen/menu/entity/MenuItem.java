@@ -13,6 +13,6 @@ public class MenuItem {
     private Long menuId;
     private Long dishId;
     private Integer sortOrder;
-    @TableField(fill = FieldFill.INSERT)
+    @TableField(value = "create_time", fill = FieldFill.INSERT)
     private LocalDateTime createdAt;
 }

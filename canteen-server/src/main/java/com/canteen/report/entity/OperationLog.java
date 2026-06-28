@@ -9,12 +9,15 @@ import java.time.LocalDateTime;
 public class OperationLog {
     @TableId(type = IdType.AUTO)
     private Long id;
+    @TableField("admin_id")
     private Long operatorId;
+    @TableField(exist = false)
     private Integer operatorType;
     private String module;
     private String action;
     private Long targetId;
     private String detail;
     private String ip;
+    @TableField("create_time")
     private LocalDateTime createdAt;
 }

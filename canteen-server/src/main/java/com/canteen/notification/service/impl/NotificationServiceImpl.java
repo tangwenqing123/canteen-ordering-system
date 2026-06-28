@@ -24,7 +24,7 @@ public class NotificationServiceImpl implements NotificationService {
     private final NotificationReadMapper notificationReadMapper;
 
     @Override
-    public Map<String, Object> listNotifications(Long userId, Integer type, int page, int pageSize) {
+    public Map<String, Object> listNotifications(Long userId, String type, int page, int pageSize) {
         LambdaQueryWrapper<Notification> wrapper = new LambdaQueryWrapper<Notification>()
                 .eq(Notification::getStatus, 1)
                 .orderByDesc(Notification::getPublishedAt);
@@ -33,7 +33,7 @@ public class NotificationServiceImpl implements NotificationService {
         Page<Notification> result = notificationMapper.selectPage(Page.of(page, pageSize), wrapper);
 
         List<Long> notificationIds = result.getRecords().stream().map(Notification::getId).toList();
-        List<Long> readIds = notificationIds.isEmpty() ? Collections.emptyList()
+        List<Long> readIds = (notificationIds.isEmpty() || userId == null) ? Collections.emptyList()
                 : notificationReadMapper.selectList(new LambdaQueryWrapper<NotificationRead>()
                         .in(NotificationRead::getNotificationId, notificationIds)
                         .eq(NotificationRead::getUserId, userId))
@@ -101,6 +101,24 @@ public class NotificationServiceImpl implements NotificationService {
     @Override
     public void deleteNotification(Long id) {
         notificationMapper.deleteById(id);
+    }
+
+    @Override
+    public Map<String, Object> listAllNotifications(Integer status, String type, int page, int pageSize) {
+        LambdaQueryWrapper<Notification> wrapper = new LambdaQueryWrapper<>();
+        if (status != null) wrapper.eq(Notification::getStatus, status);
+        if (type != null) wrapper.eq(Notification::getType, type);
+        wrapper.orderByDesc(Notification::getCreatedAt);
+
+        Page<Notification> result = notificationMapper.selectPage(Page.of(page, pageSize), wrapper);
+        List<NotificationVO> list = result.getRecords().stream().map(n -> toVO(n, Collections.emptyList())).toList();
+
+        Map<String, Object> data = new LinkedHashMap<>();
+        data.put("list", list);
+        data.put("total", result.getTotal());
+        data.put("page", page);
+        data.put("pageSize", pageSize);
+        return data;
     }
 
     private NotificationVO toVO(Notification n, List<Long> readIds) {

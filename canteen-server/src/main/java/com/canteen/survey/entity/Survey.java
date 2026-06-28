@@ -11,10 +11,16 @@ public class Survey {
     private Long id;
     private String title;
     private String description;
+    @TableField("begin_time")
     private LocalDateTime startTime;
     private LocalDateTime endTime;
     private Integer status;
+    @TableLogic
+    private Integer deleted;
+    @TableField(exist = false)
     private Long createdBy;
+    @TableField("create_time")
     private LocalDateTime createdAt;
+    @TableField("update_time")
     private LocalDateTime updatedAt;
 }

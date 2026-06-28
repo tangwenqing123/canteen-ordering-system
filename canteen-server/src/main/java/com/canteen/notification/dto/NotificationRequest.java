@@ -7,7 +7,7 @@ import lombok.Data;
 @Data
 public class NotificationRequest {
     @NotBlank private String title;
-    @NotNull private Integer type;
+    @NotNull private String type;
     @NotBlank private String content;
     private String image;
     private Boolean isPush;

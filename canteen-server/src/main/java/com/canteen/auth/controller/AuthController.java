@@ -18,9 +18,9 @@ public class AuthController {
     private final AuthService authService;
 
     @PostMapping("/sms/send")
-    public Result<Void> sendSmsCode(@RequestBody @Valid SmsCodeRequest request) {
-        authService.sendSmsCode(request);
-        return Result.success();
+    public Result<java.util.Map<String, Object>> sendSmsCode(@RequestBody @Valid SmsCodeRequest request) {
+        int expireIn = authService.sendSmsCode(request);
+        return Result.success(java.util.Map.of("expireIn", expireIn));
     }
 
     @PostMapping("/login")

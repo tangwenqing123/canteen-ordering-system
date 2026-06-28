@@ -14,6 +14,15 @@ public class AdminNotificationController {
 
     private final NotificationService notificationService;
 
+    @GetMapping
+    public Result<?> list(
+            @RequestParam(required = false) Integer status,
+            @RequestParam(required = false) String type,
+            @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "20") int pageSize) {
+        return Result.success(notificationService.listAllNotifications(status, type, page, pageSize));
+    }
+
     @PostMapping
     public Result<Void> create(@Valid @RequestBody NotificationRequest request) {
         notificationService.createNotification(request);

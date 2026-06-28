@@ -1,7 +1,8 @@
 package com.canteen.order.controller;
 
+import com.canteen.common.annotation.RequireAuth;
+import com.canteen.common.resolver.AuthUser;
 import com.canteen.common.response.Result;
-import com.canteen.common.util.JwtUtil;
 import com.canteen.order.dto.OrderRequest;
 import com.canteen.order.dto.OrderVO;
 import com.canteen.order.service.OrderService;
@@ -17,22 +18,19 @@ import java.util.Map;
 public class OrderController {
 
     private final OrderService orderService;
-    private final JwtUtil jwtUtil;
 
     @PostMapping
-    public Result<OrderVO> create(@RequestHeader("Authorization") String token,
+    public Result<OrderVO> create(@RequireAuth AuthUser authUser,
                                   @Valid @RequestBody OrderRequest request) {
-        Long userId = jwtUtil.getUserIdFromToken(token.replace("Bearer ", ""));
-        return Result.success(orderService.createOrder(userId, request));
+        return Result.success(orderService.createOrder(authUser.getId(), request));
     }
 
     @GetMapping
-    public Result<Map<String, Object>> list(@RequestHeader("Authorization") String token,
+    public Result<Map<String, Object>> list(@RequireAuth AuthUser authUser,
                                             @RequestParam(required = false) Integer status,
                                             @RequestParam(defaultValue = "1") int page,
                                             @RequestParam(defaultValue = "20") int pageSize) {
-        Long userId = jwtUtil.getUserIdFromToken(token.replace("Bearer ", ""));
-        return Result.success(orderService.listMyOrders(userId, status, page, pageSize));
+        return Result.success(orderService.listMyOrders(authUser.getId(), status, page, pageSize));
     }
 
     @GetMapping("/{id}")
@@ -41,10 +39,9 @@ public class OrderController {
     }
 
     @PutMapping("/{id}/cancel")
-    public Result<Void> cancel(@RequestHeader("Authorization") String token,
+    public Result<Void> cancel(@RequireAuth AuthUser authUser,
                                @PathVariable Long id) {
-        Long userId = jwtUtil.getUserIdFromToken(token.replace("Bearer ", ""));
-        orderService.cancelOrder(userId, id);
+        orderService.cancelOrder(authUser.getId(), id);
         return Result.success();
     }
 }

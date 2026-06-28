@@ -1,7 +1,6 @@
 package com.canteen.order.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.canteen.common.exception.BusinessException;
 import com.canteen.dish.entity.Dish;
@@ -23,10 +22,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.canteen.common.util.OrderNoGenerator;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -40,6 +39,7 @@ public class OrderServiceImpl implements OrderService {
     private final DishMapper dishMapper;
     private final DishSpecMapper specMapper;
     private final UserMapper userMapper;
+    private final OrderNoGenerator orderNoGenerator;
 
     private static final Map<Integer, String> STATUS_NAMES = Map.of(
             1, "已预约", 2, "已取餐", 3, "已取消", 4, "已过期");
@@ -70,8 +70,7 @@ public class OrderServiceImpl implements OrderService {
         }
 
         // Build order
-        String orderNo = "ORD" + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss"))
-                + String.format("%04d", new Random().nextInt(10000));
+        String orderNo = orderNoGenerator.generate();
 
         BigDecimal totalAmount = BigDecimal.ZERO;
         List<OrderItem> orderItems = new ArrayList<>();
@@ -85,15 +84,12 @@ public class OrderServiceImpl implements OrderService {
             if (spec == null) {
                 throw new BusinessException(400, "规格不存在: " + itemReq.getSpecId());
             }
-            if (spec.getStock() < itemReq.getQuantity()) {
+            // Atomic deduct with stock check
+            int affected = specMapper.deductStock(spec.getId(), itemReq.getQuantity());
+            if (affected == 0) {
                 throw new BusinessException(400,
                         dish.getName() + "(" + spec.getName() + ") 库存不足");
             }
-
-            // Deduct stock
-            specMapper.update(null, new LambdaUpdateWrapper<DishSpec>()
-                    .eq(DishSpec::getId, spec.getId())
-                    .setSql("stock = stock - " + itemReq.getQuantity()));
 
             BigDecimal itemTotal = spec.getPrice().multiply(BigDecimal.valueOf(itemReq.getQuantity()));
             totalAmount = totalAmount.add(itemTotal);
@@ -191,9 +187,7 @@ public class OrderServiceImpl implements OrderService {
         List<OrderItem> items = orderItemMapper.selectList(
                 new LambdaQueryWrapper<OrderItem>().eq(OrderItem::getOrderId, orderId));
         for (OrderItem item : items) {
-            specMapper.update(null, new LambdaUpdateWrapper<DishSpec>()
-                    .eq(DishSpec::getId, item.getSpecId())
-                    .setSql("stock = stock + " + item.getQuantity()));
+            specMapper.restoreStock(item.getSpecId(), item.getQuantity());
         }
     }
 

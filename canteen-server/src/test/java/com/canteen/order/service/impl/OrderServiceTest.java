@@ -2,6 +2,7 @@ package com.canteen.order.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.canteen.common.exception.BusinessException;
+import com.canteen.common.util.OrderNoGenerator;
 import com.canteen.dish.entity.Dish;
 import com.canteen.dish.entity.DishSpec;
 import com.canteen.dish.mapper.DishMapper;
@@ -41,6 +42,7 @@ class OrderServiceTest {
     @Mock DishMapper dishMapper;
     @Mock DishSpecMapper specMapper;
     @Mock UserMapper userMapper;
+    @Mock OrderNoGenerator orderNoGenerator;
     @InjectMocks OrderServiceImpl orderService;
 
     private OrderRequest request;
@@ -95,6 +97,7 @@ class OrderServiceTest {
         when(dishMapper.selectById(1L)).thenReturn(dish);
         when(specMapper.selectById(1L)).thenReturn(spec);
         when(userMapper.selectById(100L)).thenReturn(user);
+        when(orderNoGenerator.generate()).thenReturn("ORD202605271200000001");
         when(orderMapper.insert(any(Order.class))).thenReturn(1);
         when(orderItemMapper.insert(any(OrderItem.class))).thenReturn(1);
 
@@ -133,6 +136,7 @@ class OrderServiceTest {
         spec.setStock(1);
         when(orderMapper.exists(any(LambdaQueryWrapper.class))).thenReturn(false);
         when(menuMapper.selectOne(any(LambdaQueryWrapper.class))).thenReturn(menu);
+        when(orderNoGenerator.generate()).thenReturn("ORD202605271200000099");
         when(dishMapper.selectById(1L)).thenReturn(dish);
         when(specMapper.selectById(1L)).thenReturn(spec);
 

@@ -13,6 +13,10 @@ public class DishCategory {
     private Integer sortOrder;
     private String icon;
     private Integer status;
+    @TableLogic
+    private Integer deleted;
+    @TableField("create_time")
     private LocalDateTime createdAt;
+    @TableField("update_time")
     private LocalDateTime updatedAt;
 }

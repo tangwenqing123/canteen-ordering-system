@@ -1,4 +1,16 @@
+// 环境切换：开发时用本地，上线改为生产域名
+const ENV = {
+  dev: 'http://localhost:8080/api/v1',
+  prod: 'https://your-domain.com/api/v1'
+}
+
+const accountInfo = wx.getAccountInfoSync();
+const isDev = accountInfo.miniProgram.envVersion === 'develop'
+           || accountInfo.miniProgram.envVersion === 'trial';
+
 module.exports = {
+  BASE_URL: isDev ? ENV.dev : ENV.prod,
+
   MEAL_TYPE: {
     1: '早餐',
     2: '午餐'

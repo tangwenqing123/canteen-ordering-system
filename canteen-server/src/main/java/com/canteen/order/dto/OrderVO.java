@@ -13,6 +13,7 @@ public class OrderVO {
     private String orderNo;
     private Long userId;
     private String userName;
+    private String employeeNo;
     private String department;
     private LocalDate menuDate;
     private Integer mealType;

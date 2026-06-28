@@ -33,11 +33,16 @@ public class AuthUserArgumentResolver implements HandlerMethodArgumentResolver {
             throw new AuthException("无法获取请求信息");
         }
         String header = request.getHeader("Authorization");
+        RequireAuth annotation = parameter.getParameterAnnotation(RequireAuth.class);
+        boolean required = annotation != null && annotation.required();
+
         if (header == null || !header.startsWith("Bearer ")) {
+            if (!required) return null;
             throw new AuthException("未提供有效的认证凭证");
         }
         String token = header.substring(7);
         if (!jwtUtil.validateToken(token)) {
+            if (!required) return null;
             throw new AuthException("Token 无效或已过期");
         }
         Long userId = jwtUtil.getUserIdFromToken(token);

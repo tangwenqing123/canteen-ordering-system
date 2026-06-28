@@ -31,7 +31,9 @@ const menuItems = [
   { path: '/feedback/list', title: '意见反馈', icon: 'ChatLineSquare' },
   { path: '/survey/list', title: '调查问卷', icon: 'Edit' },
   { path: '/consumption/list', title: '消费记录', icon: 'Money' },
-  { path: '/notification/list', title: '通知公告', icon: 'Bell' }
+  { path: '/notification/list', title: '通知公告', icon: 'Bell' },
+  { path: '/report/index', title: '数据报表', icon: 'DataAnalysis' },
+  { path: '/settings/index', title: '系统设置', icon: 'Setting' }
 ]
 
 function handleMenuClick(path) {
